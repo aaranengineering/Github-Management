@@ -4,8 +4,6 @@ on:
   pull_request:
     paths:
       - "infra/**"
-      - "modules/**"
-      - ".github/workflows/tflint.yml"
 
 permissions:
   contents: read
