@@ -51,26 +51,26 @@ jobs:
       - name: Initialize Terraform
         run: terraform init -input=false
         env:
-          TF_VAR_github_token: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           TF_HTTP_PASSWORD: ${{ secrets.GITLAB_TF_TOKEN }}
 
       - name: Validate Terraform
         run: terraform validate
         env:
-          TF_VAR_github_token: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           TF_HTTP_PASSWORD: ${{ secrets.GITLAB_TF_TOKEN }}
 
       - name: Run Terraform tests
         if: hashFiles('infra/**/*.tftest.hcl') != ''
         run: terraform test -input=false
         env:
-          TF_VAR_github_token: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           TF_HTTP_PASSWORD: ${{ secrets.GITLAB_TF_TOKEN }}
 
       - name: Create Terraform plan
         run: terraform plan -input=false -out=tfplan
         env:
-          TF_VAR_github_token: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           TF_HTTP_PASSWORD: ${{ secrets.GITLAB_TF_TOKEN }}
 
       - name: Render pull request plan
