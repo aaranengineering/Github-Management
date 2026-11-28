@@ -1,2 +1,48 @@
-# Github-Management
-Managing Github Organisation 
+# GitHub Management
+
+This repository manages GitHub resources with Terraform.
+
+## Managed repositories
+
+The initial configuration manages the organization's private `.github` repository. Edit
+`infra/repositories.auto.tfvars` to declare additional repositories. Each entry supplies a
+repository name, an optional description, and `public` or `private` visibility:
+
+```hcl
+repositories = {
+  example = {
+    name        = "example"
+    description = "Example repository"
+    visibility  = "public"
+  }
+}
+```
+
+The reusable module in `modules/github-repos/` creates one repository per entry. Public
+repositories also get a `production` environment requiring approval from the user configured by
+`github_environment_reviewer` (default: `aaranbhambra-jpg`). Private repositories can be created,
+but required-reviewer environments are not available for private repositories on the current
+GitHub plan. A deployment job must reference `environment: production` to be gated by the
+environment.
+
+## GitHub Actions
+
+- Pull requests that change `infra/` or `modules/` run the `Terraform Test` and `TFLint` workflows.
+  `Terraform Test` runs formatting, Terraform initialization and validation, Terraform tests
+  (when `*.tftest.hcl` files exist), and a plan. The plan job is skipped for forked pull requests
+  because GitHub does not provide repository secrets to those workflows.
+- Merging to `main` creates a production plan. The `deploy` job uses the GitHub `production`
+  environment and waits for its required reviewer before applying the plan.
+- The Terraform workflows use the `GH_APP_ID` Actions variable and `GH_APP_PRIVATE_KEY` secret
+  to create short-lived GitHub App tokens. The app must be installed on `aaranengineering` and
+  have repository administration write permission. The test workflow uses its built-in
+  `GITHUB_TOKEN` to post plan comments. The app installation is selected by owner rather than
+  using a personal access token; the token action resolves the installation for that owner, so
+  `GH_APP_INSTALLATION_ID` does not need to be passed separately.
+
+Terraform state is stored in the GitLab-managed state `github-management` in project
+`89601103`, using the GitLab HTTP backend configured in `infra/backend.tf`. The workflows provide
+the `GITLAB_TF_TOKEN` GitHub Actions secret to Terraform at runtime. The token must have
+permission to read and write/lock Terraform state in the GitLab project (for a fine-grained token,
+grant Terraform State Read, Create, and Lock permissions). Keep the token in Actions secrets; do
+not put credentials in Terraform backend configuration or commit them to the repository.
