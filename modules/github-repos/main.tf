@@ -4,10 +4,13 @@ data "github_user" "deployer" {
 }
 
 resource "github_repository" "this" {
-  name        = var.name
-  description = var.description
-  visibility  = var.visibility
-  auto_init   = false
+  name         = var.name
+  description  = var.description
+  visibility   = var.visibility
+  auto_init    = false
+  has_issues   = var.has_issues
+  has_projects = var.has_projects
+  has_wiki     = var.has_wiki
 }
 
 resource "github_repository_environment" "production" {

@@ -4,16 +4,17 @@ This repository manages GitHub resources with Terraform.
 
 ## Managed repositories
 
-The initial configuration manages the organization's private `.github` repository. Edit
-`infra/repositories.auto.tfvars` to declare additional repositories. Each entry supplies a
-repository name, an optional description, and `public` or `private` visibility:
+The configuration manages the organization's public `.github` and `Github-Management`
+repositories. Add more repositories to the `repos` map in `infra/repos.tf`. Each map key is the
+repository name, and each value supplies a description and `public` or `private` visibility.
+Issues, Projects, and Wiki default to enabled; set an individual flag to `false` to disable it:
 
 ```hcl
-repositories = {
+repos = {
   example = {
-    name        = "example"
     description = "Example repository"
-    visibility  = "public"
+    visibility  = "private"
+    has_wiki    = false
   }
 }
 ```
