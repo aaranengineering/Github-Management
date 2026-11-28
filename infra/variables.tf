@@ -10,12 +10,6 @@ variable "github_environment_reviewer" {
   default     = "aaranbhambra-jpg"
 }
 
-variable "github_token" {
-  description = "Token used by the GitHub provider."
-  type        = string
-  sensitive   = true
-}
-
 variable "repositories" {
   description = "Repositories to create, keyed by a stable local identifier."
   type = map(object({
