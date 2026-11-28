@@ -1,12 +1,12 @@
 locals {
   repos = {
     ".github" = {
-      description  = "Org Wide defaults for Github repositories"
-      visibility   = "public"
+      description = "Org Wide defaults for Github repositories"
+      visibility  = "public"
     }
     "Github-Management" = {
-      description  = "Managing Github Organisation "
-      visibility   = "public"
+      description = "Managing Github Organisation "
+      visibility  = "public"
     }
   }
 }
