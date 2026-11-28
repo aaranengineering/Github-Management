@@ -18,3 +18,21 @@ variable "reviewer_username" {
   description = "GitHub username that must approve production deployments."
   type        = string
 }
+
+variable "has_issues" {
+  description = "Whether GitHub Issues are enabled for the repository."
+  type        = bool
+  default     = true
+}
+
+variable "has_projects" {
+  description = "Whether GitHub Projects are enabled for the repository."
+  type        = bool
+  default     = true
+}
+
+variable "has_wiki" {
+  description = "Whether the GitHub Wiki is enabled for the repository."
+  type        = bool
+  default     = true
+}

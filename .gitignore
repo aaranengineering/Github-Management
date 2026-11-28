@@ -3,3 +3,4 @@
 *.tfstate.*
 *.tfvars
 !infra/repositories.auto.tfvars
+.env

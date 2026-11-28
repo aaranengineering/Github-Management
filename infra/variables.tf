@@ -9,13 +9,3 @@ variable "github_environment_reviewer" {
   type        = string
   default     = "aaranbhambra-jpg"
 }
-
-variable "repositories" {
-  description = "Repositories to create, keyed by a stable local identifier."
-  type = map(object({
-    name        = string
-    description = optional(string, "")
-    visibility  = string
-  }))
-  default = {}
-}

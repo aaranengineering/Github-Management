@@ -4,6 +4,10 @@ locals {
       description = "Org Wide defaults for Github repositories"
       visibility  = "public"
     }
+    "Github-Management" = {
+      description = "Managing Github Organisation "
+      visibility  = "public"
+    }
   }
 }
 
