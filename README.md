@@ -4,10 +4,11 @@ This repository manages GitHub resources with Terraform.
 
 ## Managed repositories
 
-The configuration manages the organization's public `.github` and `Github-Management`
-repositories. Add more repositories to the `repos` map in `infra/repos.tf`. Each map key is the
-repository name, and each value supplies a description and `public` or `private` visibility.
-Issues, Projects, and Wiki default to enabled; set an individual flag to `false` to disable it:
+The configuration manages the organization's public `.github`, `Github-Management`, and
+`Python-Template` repositories. Add more repositories to the `repos` map in `infra/repos.tf`.
+Each map key is the repository name, and each value supplies a description and `public` or
+`private` visibility. Issues, Projects, and Wiki default to enabled; set an individual flag to
+`false` to disable it:
 
 ```hcl
 repos = {
@@ -18,6 +19,33 @@ repos = {
   }
 }
 ```
+
+Repositories are not templates by default. Set `is_template = true` to make a repository usable as
+a template. To create a repository from a template, provide its name. The owner is fixed to
+`aaranengineering` in the module:
+
+```hcl
+locals {
+  repos = {
+    "New-Python-Project" = {
+      description = "A new Python project"
+      visibility  = "public"
+      template = {
+        repository = "Python-Template"
+      }
+    }
+  }
+}
+```
+
+The `template` block points to an existing repository in `aaranengineering`. If you create a new
+template in this configuration, first set `is_template = true` on its entry and apply that change.
+Then add the new repository entry and set its `template.repository` to the template's name.
+`include_all_branches` defaults to `false`; set it to `true` to copy every branch.
+
+The `try(..., fallback)` calls in `infra/repos.tf` use the fallback when an optional field is absent:
+repositories without `is_template` are treated as non-templates (`false`), and repositories without
+`template` are created without a source template (`null`).
 
 The reusable module in `modules/github-repos/` creates one repository per entry. Public
 repositories also get a `production` environment requiring approval from the user configured by

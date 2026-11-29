@@ -14,6 +14,21 @@ variable "visibility" {
   type        = string
 }
 
+variable "is_template" {
+  description = "Whether the repository can be used as a template."
+  type        = bool
+  default     = false
+}
+
+variable "template" {
+  description = "Template repository to use when creating this repository."
+  type = object({
+    repository           = string
+    include_all_branches = optional(bool, false)
+  })
+  default = null
+}
+
 variable "reviewer_username" {
   description = "GitHub username that must approve production deployments."
   type        = string

@@ -8,6 +8,11 @@ locals {
       description = "Managing Github Organisation "
       visibility  = "public"
     }
+    "Python-Template" = {
+      description = "Template repositories for Python solutions"
+      visibility  = "public"
+      is_template = true
+    }
   }
 }
 
@@ -17,5 +22,7 @@ module "github_repos" {
   name              = each.key
   description       = each.value.description
   visibility        = each.value.visibility
+  is_template       = try(each.value.is_template, false)
+  template          = try(each.value.template, null)
   reviewer_username = var.github_environment_reviewer
 }

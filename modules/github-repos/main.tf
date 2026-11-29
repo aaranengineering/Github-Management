@@ -11,6 +11,17 @@ resource "github_repository" "this" {
   has_issues   = var.has_issues
   has_projects = var.has_projects
   has_wiki     = var.has_wiki
+  is_template  = var.is_template
+
+  dynamic "template" {
+    for_each = var.template == null ? [] : [var.template]
+
+    content {
+      owner                = "aaranengineering"
+      repository           = template.value.repository
+      include_all_branches = template.value.include_all_branches
+    }
+  }
 }
 
 resource "github_repository_environment" "production" {
