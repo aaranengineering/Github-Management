@@ -1,0 +1,17 @@
+name: Checkov
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - "modules/**"
+
+permissions:
+  contents: read
+
+jobs:
+  checkov:
+    uses: aaranengineering/.github/.github/workflows/checkov.yml@main
+    with:
+      working_directory: .
+      config_file: .checkov.yml
