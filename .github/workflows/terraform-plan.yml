@@ -1,0 +1,21 @@
+name: Terraform Plan (PR)
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - "modules/**"
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-plan:
+    uses: aaranengineering/.github/.github/workflows/terraform-plan.yml@main
+    with:
+      working_directory: infra
+      github_owner: aaranengineering
+      github_app_id: ${{ vars.GH_APP_ID }}
+    secrets:
+      GITLAB_TF_TOKEN: ${{ secrets.GITLAB_TF_TOKEN }}
+      GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}

@@ -4,32 +4,20 @@ on:
   pull_request:
     paths:
       - "infra/**"
+      - "modules/**"
 
 permissions:
   contents: read
 
-concurrency:
-  group: tflint-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
-  tflint:
-    name: TFLint
-    runs-on: ubuntu-latest
+  tflint-infra:
+    name: TFLint infra
+    uses: aaranengineering/.github/.github/workflows/tflint.yml@main
+    with:
+      working_directory: infra
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up TFLint
-        uses: terraform-linters/setup-tflint@v4
-        with:
-          tflint_version: latest
-
-      - name: Initialize TFLint
-        run: tflint --chdir=infra --init
-
-      - name: Run TFLint
-        run: |
-          tflint --chdir=infra --minimum-failure-severity=error
-          tflint --chdir=modules/github-repos --minimum-failure-severity=error
+  tflint-module:
+    name: TFLint module
+    uses: aaranengineering/.github/.github/workflows/tflint.yml@main
+    with:
+      working_directory: modules/github-repos
