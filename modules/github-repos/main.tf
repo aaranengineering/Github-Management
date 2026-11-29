@@ -11,6 +11,41 @@ resource "github_repository" "this" {
   has_issues   = var.has_issues
   has_projects = var.has_projects
   has_wiki     = var.has_wiki
+  is_template  = var.is_template
+
+  dynamic "template" {
+    for_each = var.template == null ? [] : [var.template]
+
+    content {
+      owner                = "aaranengineering"
+      repository           = template.value.repository
+      include_all_branches = template.value.include_all_branches
+    }
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "this" {
+  repository = github_repository.this.name
+  enabled    = true
+}
+
+resource "github_repository_ruleset" "default_branch" {
+  name        = "Protect default branch"
+  repository  = github_repository.this.name
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["~DEFAULT_BRANCH"]
+      exclude = []
+    }
+  }
+
+  rules {
+    deletion         = true
+    non_fast_forward = true
+  }
 }
 
 resource "github_repository_environment" "production" {

@@ -2,16 +2,36 @@ name: Checkov
 
 on:
   pull_request:
-    paths:
-      - "infra/**"
-      - "modules/**"
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Directory to scan for Terraform configuration.
+        required: false
+        type: string
+        default: .
 
 permissions:
   contents: read
 
 jobs:
   checkov:
-    uses: aaranengineering/.github/.github/workflows/checkov.yml@main
-    with:
-      working_directory: .
-      config_file: .checkov.yml
+    name: Checkov Terraform scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout shared Checkov config
+        uses: actions/checkout@v4
+        with:
+          repository: aaranengineering/.github
+          ref: main
+          path: checkov-config
+
+      - name: Scan Terraform configuration
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: ${{ inputs.working_directory }}
+          framework: terraform
+          config_file: checkov-config/.checkov.yml
+          soft_fail: false
