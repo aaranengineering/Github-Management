@@ -7,7 +7,8 @@ This repository manages GitHub resources with Terraform.
 The configuration manages the organization's public `.github`, `Github-Management`, and
 `Python-Template` repositories. Add more repositories to the `repos` map in `infra/repos.tf`.
 Each map key is the repository name, and each value supplies a description and `public` or
-`private` visibility. Issues, Projects, and Wiki default to enabled; set an individual flag to
+`private` visibility.
+Issues, Projects, and Wiki default to enabled; set an individual flag to
 `false` to disable it:
 
 ```hcl
@@ -47,19 +48,16 @@ The `try(..., fallback)` calls in `infra/repos.tf` use the fallback when an opti
 repositories without `is_template` are treated as non-templates (`false`), and repositories without
 `template` are created without a source template (`null`).
 
-The reusable module in `modules/github-repos/` creates one repository per entry. Public
-repositories also get a `production` environment requiring approval from the user configured by
-`github_environment_reviewer` (default: `aaranbhambra-jpg`). Private repositories can be created,
-but required-reviewer environments are not available for private repositories on the current
-GitHub plan. A deployment job must reference `environment: production` to be gated by the
-environment.
+The reusable module in `modules/github-repos/` creates one repository per entry. Public repositories
+have a production environment with approval from `github_environment_reviewer`. Dependabot
+vulnerability alerts are enabled for every managed repository. Every repository also gets an active ruleset on its default
+branch that prevents branch deletion and force pushes; it does not require pull requests or reviews.
 
 ## GitHub Actions
 
-- Pull requests that change `infra/` or `modules/` run the `Terraform Test` and `TFLint` workflows.
-  `Terraform Test` runs formatting, Terraform initialization and validation, Terraform tests
-  (when `*.tftest.hcl` files exist), and a plan. The plan job is skipped for forked pull requests
-  because GitHub does not provide repository secrets to those workflows.
+- Pull requests with any changes run the Checkov, Terraform Plan, and TFLint workflows.
+  Terraform Plan initializes and validates the configuration, then creates a plan. Its job is
+  skipped for forked pull requests because GitHub does not provide repository secrets to it.
 - Merging to `main` creates a production plan. The `deploy` job uses the GitHub `production`
   environment and waits for its required reviewer before applying the plan.
 - The Terraform workflows use the `GH_APP_ID` Actions variable and `GH_APP_PRIVATE_KEY` secret
