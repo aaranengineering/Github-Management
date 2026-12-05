@@ -13,6 +13,10 @@ locals {
       visibility  = "public"
       is_template = true
     }
+    "Azure-Infrastructure" = {
+      description = "Azure Infrastructure as Code"
+      visibility  = "private"
+    }
   }
 }
 

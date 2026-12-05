@@ -4,6 +4,7 @@ data "github_user" "deployer" {
 }
 
 resource "github_repository" "this" {
+  #checkov:skip=CKV_GIT_3: Vulnerability alerts are enabled by the dedicated resource below.
   name         = var.name
   description  = var.description
   visibility   = var.visibility
