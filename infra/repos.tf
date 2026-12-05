@@ -15,7 +15,7 @@ locals {
     }
     "Azure-Infrastructure" = {
       description = "Azure Infrastructure as Code"
-      visibility  = "private"
+      visibility  = "public"
     }
   }
 }
