@@ -67,9 +67,14 @@ branch that prevents branch deletion and force pushes; it does not require pull 
   using a personal access token; the token action resolves the installation for that owner, so
   `GH_APP_INSTALLATION_ID` does not need to be passed separately.
 
-Terraform state is stored in the GitLab-managed state `github-management` in project
-`89601103`, using the GitLab HTTP backend configured in `infra/backend.tf`. The workflows provide
-the `GITLAB_TF_TOKEN` GitHub Actions secret to Terraform at runtime. The token must have
-permission to read and write/lock Terraform state in the GitLab project (for a fine-grained token,
-grant Terraform State Read, Create, and Lock permissions). Keep the token in Actions secrets; do
+Terraform state is stored in the `Github-Management` workspace in the `aaranengineering`
+HCP Terraform organization, using the CLI-driven backend configured in `infra/backend.tf`. Set
+the workspace execution mode to **Local** so plans and applies continue to run in GitHub Actions.
+Add an HCP Terraform API token as the `TF_API_TOKEN` GitHub Actions secret; the shared Terraform
+workflows pass it to Terraform for backend authentication. Keep the token in Actions secrets; do
 not put credentials in Terraform backend configuration or commit them to the repository.
+
+Before running CI against the new backend, migrate the existing GitLab state into this HCP
+Terraform workspace with `terraform init -migrate-state` from `infra/`. Authenticate to both
+backends first, and confirm the workspace is empty before migrating. Do not run plans or applies
+against the new backend until state migration is complete.
