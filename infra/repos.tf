@@ -17,6 +17,10 @@ locals {
       description = "Azure Infrastructure as Code"
       visibility  = "public"
     }
+    "Quant-Desk" = {
+      description = "Paper-only strategy research and deterministic offline replay"
+      visibility  = "private"
+    }
   }
 }
 
