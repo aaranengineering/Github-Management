@@ -19,7 +19,7 @@ locals {
     }
     "Quant-Desk" = {
       description = "Paper-only strategy research and deterministic offline replay"
-      visibility  = "private"
+      visibility  = "public"
     }
   }
 }
