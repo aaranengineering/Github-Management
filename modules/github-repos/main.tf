@@ -30,7 +30,14 @@ resource "github_repository_vulnerability_alerts" "this" {
   enabled    = true
 }
 
+moved {
+  from = github_repository_ruleset.default_branch
+  to   = github_repository_ruleset.default_branch[0]
+}
+
 resource "github_repository_ruleset" "default_branch" {
+  count = var.visibility == "public" ? 1 : 0
+
   name        = "Protect default branch"
   repository  = github_repository.this.name
   target      = "branch"
