@@ -50,8 +50,10 @@ repositories without `is_template` are treated as non-templates (`false`), and r
 
 The reusable module in `modules/github-repos/` creates one repository per entry. Public repositories
 have a production environment with approval from `github_environment_reviewer`. Dependabot
-vulnerability alerts are enabled for every managed repository. Every repository also gets an active ruleset on its default
-branch that prevents branch deletion and force pushes; it does not require pull requests or reviews.
+vulnerability alerts are enabled for every managed repository. Public repositories get an active
+ruleset on the default branch that prevents branch deletion and force pushes; it does not require
+pull requests or reviews. The ruleset is omitted for private repositories because private-repository
+rulesets require a paid organization plan.
 
 ## GitHub Actions
 
