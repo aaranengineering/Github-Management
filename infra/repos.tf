@@ -23,7 +23,7 @@ locals {
     }
     "UsefulEdge-Management" = {
       description = "UsefulEdge Management Code"
-      visibility  = "public"
+      visibility  = "private"
     }
   }
 }
