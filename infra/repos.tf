@@ -21,6 +21,10 @@ locals {
       description = "Paper-only strategy research and deterministic offline replay"
       visibility  = "public"
     }
+    "UsefulEdge-Management" = {
+      description = "UsefulEdge Management Code"
+      visibility  = "public"
+    }
   }
 }
 
